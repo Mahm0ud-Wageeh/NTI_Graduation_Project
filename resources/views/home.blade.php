@@ -749,6 +749,11 @@
     </nav>
 
     <main>
+
+        <div style="max-width: 1180px; margin: 0 auto; padding: 0 6%;">
+            @include('partials.flash')
+        </div>
+
         <section class="hero-section">
             <div class="hero-content">
                 <p class="eyebrow">Premium Fitness Club</p>

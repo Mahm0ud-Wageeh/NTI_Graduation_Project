@@ -972,6 +972,8 @@
     <main>
         <section class="dashboard-page">
             <div class="dashboard-wrap">
+
+                @include('partials.flash')
                 <div class="welcome-panel">
                     <div>
                         <p class="dash-eyebrow">Your fitness command center</p>

@@ -728,6 +728,8 @@
     <main>
         <section class="admin-page">
             <div class="admin-wrap">
+
+                @include('partials.flash')
                 <div class="page-header">
                     <p class="page-eyebrow">Create trainer account</p>
 

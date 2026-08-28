@@ -13,10 +13,26 @@ class BookingApiController extends Controller
     public function store(Request $request)
     {
 
+        $user = $request->user();
+
+        if (!$user || $user->role !== 'member') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Only members can create bookings',
+            ], 403);
+        }
+
         $data = $request->validate([
             'member_id' => 'required|exists:users,id',
             'class_id'  => 'required|exists:gym_classes,id',
         ]);
+
+        if ((int) $data['member_id'] !== (int) $user->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'You can only book classes for yourself',
+            ], 403);
+        }
 
         $class = GymClass::findOrFail($data['class_id']);
 

@@ -9,8 +9,16 @@ use Illuminate\Http\Request;
 class BookingController extends Controller
 {
 
+    private function checkMember()
+    {
+        if (!auth()->check() || auth()->user()->role !== 'member') {
+            abort(403, 'Members only');
+        }
+    }
+
     public function index()
     {
+        $this->checkMember();
 
         $bookings = auth()->user()->bookings()->with('gymClass.trainer.user')->get();
 
@@ -19,6 +27,7 @@ class BookingController extends Controller
 
     public function create()
     {
+        $this->checkMember();
 
         $classes = GymClass::with('trainer.user')->withCount('bookings')->get();
 
@@ -29,6 +38,8 @@ class BookingController extends Controller
 
     public function store(Request $request)
     {
+        $this->checkMember();
+
         $request->validate([
             'class_id' => 'required|exists:gym_classes,id',
         ]);
@@ -59,6 +70,7 @@ class BookingController extends Controller
 
     public function destroy(Booking $booking)
     {
+        $this->checkMember();
 
         if ($booking->member_id !== auth()->id()) {
             abort(403, 'You can only cancel your own bookings');

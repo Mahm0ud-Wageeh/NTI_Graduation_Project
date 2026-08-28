@@ -710,6 +710,8 @@
     <main>
         <section class="bookings-page">
             <div class="bookings-wrap">
+
+                @include('partials.flash')
                 <div class="page-header">
                     <div>
                         <p class="page-eyebrow">Your training schedule</p>

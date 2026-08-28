@@ -780,6 +780,8 @@
     <main>
         <section class="classes-page">
             <div class="classes-wrap">
+
+                @include('partials.flash')
                 <div class="classes-heading">
                     <p class="classes-eyebrow">Train your way</p>
                     <h1>Available <span>Classes</span></h1>

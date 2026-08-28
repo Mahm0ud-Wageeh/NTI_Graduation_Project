@@ -745,6 +745,8 @@
     <main>
         <section class="plans-page">
             <div class="plans-wrap">
+
+                @include('partials.flash')
                 <div class="plans-heading">
                     <p class="plans-eyebrow">Choose your power plan</p>
 

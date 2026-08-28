@@ -757,6 +757,9 @@
     <main>
         <section class="admin-page">
             <div class="admin-wrap">
+
+                @include('partials.flash')
+
                 <div class="page-header">
                     <div>
                         <p class="page-eyebrow">Class schedule manager</p>
