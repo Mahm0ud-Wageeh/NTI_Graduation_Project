@@ -827,9 +827,19 @@
                                             Join Now
                                         </a>
                                     @else
-                                        <a href="{{ route('dashboard') }}" class="plan-btn outline">
-                                            Go to Dashboard
-                                        </a>
+                                        @if(auth()->user()->role === 'member')
+                                            <form action="{{ route('subscribe.store') }}" method="POST" style="margin: 0;">
+                                                @csrf
+                                                <input type="hidden" name="plan_id" value="{{ $plan->id }}">
+                                                <button type="submit" class="plan-btn">
+                                                    Subscribe
+                                                </button>
+                                            </form>
+                                        @else
+                                            <a href="{{ route('dashboard') }}" class="plan-btn outline">
+                                                Go to Dashboard
+                                            </a>
+                                        @endif
                                     @endguest
                                 </div>
                             </div>

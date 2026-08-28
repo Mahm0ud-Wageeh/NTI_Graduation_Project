@@ -1147,7 +1147,7 @@
                                 </p>
 
                                 <a href="{{ route('plans.index') }}" class="dash-btn">
-                                    View Plans
+                                    Browse Plans
                                 </a>
                             </div>
                         @else

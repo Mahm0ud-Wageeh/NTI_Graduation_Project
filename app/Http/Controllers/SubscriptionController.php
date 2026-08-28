@@ -70,4 +70,40 @@ class SubscriptionController extends Controller
 
         return redirect()->route('admin.subscriptions.index')->with('success', 'Subscription deleted');
     }
+
+    public function subscribe(Request $request)
+    {
+        $user = auth()->user();
+
+        if ($user->role !== 'member') {
+            abort(403, 'Only members can subscribe');
+        }
+
+        $data = $request->validate([
+            'plan_id' => 'required|exists:subscription_plans,id',
+        ]);
+
+        $alreadyActive = $user->subscriptions()
+            ->where('status', 'active')
+            ->where('end_date', '>=', now()->toDateString())
+            ->exists();
+
+        if ($alreadyActive) {
+            return redirect()->route('dashboard')
+                ->with('error', 'You already have an active subscription.');
+        }
+
+        $plan = SubscriptionPlan::findOrFail($data['plan_id']);
+
+        Subscription::create([
+            'member_id'  => $user->id,
+            'plan_id'    => $plan->id,
+            'start_date' => now(),
+            'end_date'   => now()->addDays($plan->duration_days),
+            'status'     => 'active',
+        ]);
+
+        return redirect()->route('dashboard')
+            ->with('success', "You are now subscribed to the {$plan->name} Plan!");
+    }
 }

@@ -30,6 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/browse-classes', [BookingController::class, 'create'])->name('bookings.create');
     Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
     Route::delete('/bookings/{booking}', [BookingController::class, 'destroy'])->name('bookings.destroy');
+
+    Route::post('/subscribe', [SubscriptionController::class, 'subscribe'])->name('subscribe.store');
 });
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
